@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Evidencias Cívicas — Docentes</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --azul: #003580;
+    --azul-medio: #0057b8;
+    --celeste: #009bde;
+    --rojo: #c8102e;
+    --oro: #d4a017;
+    --blanco: #f8f5ef;
+    --gris: #e8e3d9;
+    --texto: #1a1a2e;
+    --sombra: rgba(0,53,128,0.15);
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--blanco);
+    color: var(--texto);
+    min-height: 100vh;
+  }
+
+  /* BANNER SUPERIOR */
+  .banner {
+    background: linear-gradient(135deg, var(--azul) 0%, var(--azul-medio) 60%, var(--celeste) 100%);
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .banner::before {
+    content:'';
+    position:absolute; inset:0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .banner-inner {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 36px 24px 28px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    position: relative;
+    z-index:1;
+  }
+  .escudo {
+    width: 72px; height: 72px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 50%;
+    display:flex; align-items:center; justify-content:center;
+    font-size: 36px;
+    border: 2px solid rgba(255,255,255,0.3);
+    flex-shrink:0;
+    animation: pulso 3s ease-in-out infinite;
+  }
+  @keyframes pulso {
+    0%,100%{box-shadow:0 0 0 0 rgba(255,255,255,0.2);}
+    50%{box-shadow:0 0 0 12px rgba(255,255,255,0);}
+  }
+  .banner-text h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(20px,4vw,30px);
+    color: #fff;
+    line-height: 1.2;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  }
+  .banner-text p {
+    color: rgba(255,255,255,0.82);
+    font-size: 14px;
+    margin-top: 4px;
+    font-weight: 300;
+    letter-spacing: 0.5px;
+  }
+  .banner-badge {
+    margin-left: auto;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 20px;
+    padding: 6px 14px;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 500;
+    flex-shrink:0;
+    backdrop-filter: blur(6px);
+  }
+
+  /* FRANJA */
+  .franja {
+    height: 6px;
+    background: linear-gradient(90deg, var(--azul) 0%, var(--celeste) 33%, var(--blanco) 33%, var(--blanco) 66%, var(--rojo) 66%);
+  }
+
+  /* MAIN */
+  main {
+    max-width: 680px;
+    margin: 40px auto;
+    padding: 0 20px 60px;
+  }
+
+  .intro-card {
+    background: linear-gradient(135deg, #fff8e8, #fff);
+    border: 1px solid var(--oro);
+    border-left: 5px solid var(--oro);
+    border-radius: 12px;
+    padding: 18px 22px;
+    margin-bottom: 32px;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    box-shadow: 0 4px 16px rgba(212,160,23,0.12);
+    animation: slideIn 0.6s ease both;
+  }
+  .intro-card .ico { font-size: 28px; flex-shrink:0; margin-top:2px; }
+  .intro-card h2 { font-family:'Playfair Display',serif; font-size:16px; color:var(--azul); margin-bottom:4px; }
+  .intro-card p { font-size: 13.5px; color: #555; line-height:1.6; }
+
+  @keyframes slideIn {
+    from { opacity:0; transform:translateY(-16px); }
+    to { opacity:1; transform:translateY(0); }
+  }
+
+  /* FORM */
+  .form-card {
+    background: #fff;
+    border-radius: 20px;
+    box-shadow: 0 8px 40px var(--sombra), 0 1px 0 var(--gris);
+    padding: 36px 40px;
+    animation: slideIn 0.7s ease 0.1s both;
+  }
+
+  .form-section-title {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--celeste);
+    margin-bottom: 18px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--gris);
+  }
+
+  .campo {
+    margin-bottom: 22px;
+  }
+  .campo label {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--azul);
+    margin-bottom: 7px;
+    letter-spacing: 0.2px;
+  }
+  .campo label span.req { color: var(--rojo); margin-left: 2px; }
+
+  .campo input[type="text"],
+  .campo select,
+  .campo textarea {
+    width: 100%;
+    padding: 12px 16px;
+    border: 1.5px solid var(--gris);
+    border-radius: 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14.5px;
+    color: var(--texto);
+    background: var(--blanco);
+    transition: all 0.2s;
+    outline: none;
+    appearance: none;
+  }
+  .campo input:focus,
+  .campo select:focus,
+  .campo textarea:focus {
+    border-color: var(--celeste);
+    background: #fff;
+    box-shadow: 0 0 0 4px rgba(0,155,222,0.1);
+  }
+  .campo select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24'%3E%3Cpath fill='%230057b8' d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    cursor: pointer;
+  }
+  .campo textarea {
+    resize: vertical;
+    min-height: 90px;
+  }
+
+  /* Hint de mes */
+  .mes-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: linear-gradient(90deg,var(--azul),var(--azul-medio));
+    color: #fff;
+    font-size: 12px;
+    padding: 5px 12px;
+    border-radius: 20px;
+    margin-bottom: 10px;
+    font-weight: 500;
+  }
+
+  /* UPLOAD */
+  .upload-zone {
+    border: 2.5px dashed var(--gris);
+    border-radius: 12px;
+    padding: 28px 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s;
+    background: var(--blanco);
+    position: relative;
+  }
+  .upload-zone:hover, .upload-zone.drag-over {
+    border-color: var(--celeste);
+    background: rgba(0,155,222,0.04);
+  }
+  .upload-zone input[type="file"] {
+    position: absolute; inset:0; opacity:0; cursor:pointer; width:100%;
+  }
+  .upload-zone .upload-ico { font-size: 36px; margin-bottom: 8px; }
+  .upload-zone p { font-size: 14px; color: #666; }
+  .upload-zone span { font-size: 12px; color: #aaa; margin-top: 4px; display:block; }
+  .preview-img {
+    margin-top: 12px;
+    display: none;
+    border-radius: 10px;
+    overflow: hidden;
+    max-height: 180px;
+  }
+  .preview-img img { width:100%; max-height:180px; object-fit:cover; }
+
+  /* BTN */
+  .btn-enviar {
+    width: 100%;
+    padding: 16px;
+    background: linear-gradient(135deg, var(--azul) 0%, var(--azul-medio) 100%);
+    color: #fff;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    letter-spacing: 0.5px;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+    margin-top: 8px;
+  }
+  .btn-enviar::after {
+    content:'';
+    position:absolute;
+    top:50%; left:50%;
+    width:0; height:0;
+    background:rgba(255,255,255,0.15);
+    border-radius:50%;
+    transform:translate(-50%,-50%);
+    transition: width 0.5s, height 0.5s;
+  }
+  .btn-enviar:hover::after { width:300px; height:300px; }
+  .btn-enviar:hover { transform:translateY(-1px); box-shadow:0 8px 24px rgba(0,53,128,0.35); }
+  .btn-enviar:active { transform:translateY(0); }
+  .btn-enviar:disabled { opacity:0.65; cursor:not-allowed; transform:none; }
+
+  /* TOAST */
+  .toast {
+    display: none;
+    position: fixed;
+    bottom: 30px; left: 50%;
+    transform: translateX(-50%) translateY(80px);
+    background: var(--texto);
+    color: #fff;
+    padding: 14px 28px;
+    border-radius: 50px;
+    font-size: 14px;
+    font-weight: 500;
+    z-index: 999;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.25);
+    transition: transform 0.4s cubic-bezier(.175,.885,.32,1.275);
+    white-space: nowrap;
+    max-width: 90vw;
+  }
+  .toast.show {
+    display: block;
+    transform: translateX(-50%) translateY(0);
+  }
+  .toast.exito { background: #0a7a3e; }
+  .toast.error  { background: var(--rojo); }
+
+  /* LOADER */
+  .spinner {
+    display: inline-block;
+    width: 18px; height: 18px;
+    border: 2px solid rgba(255,255,255,0.4);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+    vertical-align: middle;
+    margin-right: 8px;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* LINK A DISTRITAL */
+  .footer-link {
+    text-align: center;
+    margin-top: 28px;
+    animation: slideIn 0.7s ease 0.3s both;
+  }
+  .footer-link a {
+    font-size: 13px;
+    color: var(--azul-medio);
+    text-decoration: none;
+    font-weight: 500;
+    padding: 8px 18px;
+    border: 1.5px solid var(--gris);
+    border-radius: 20px;
+    transition: all 0.2s;
+  }
+  .footer-link a:hover {
+    background: var(--azul);
+    color: #fff;
+    border-color: var(--azul);
+  }
+
+  @media(max-width:600px) {
+    .form-card { padding: 24px 20px; }
+    .banner-badge { display:none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="banner">
+  <div class="banner-inner">
+    <div class="escudo">🇭🇳</div>
+    <div class="banner-text">
+      <h1>Registro de Evidencias Cívicas</h1>
+      <p>Secretaría de Educación — Distrito Escolar</p>
+    </div>
+    <div class="banner-badge">📋 Docentes</div>
+  </div>
+</div>
+<div class="franja"></div>
+
+<main>
+  <div class="intro-card">
+    <div class="ico">📌</div>
+    <div>
+      <h2>Instrucciones para el docente</h2>
+      <p>Complete todos los campos del formulario y adjunte una fotografía como evidencia del evento cívico realizado. El sistema selecciona automáticamente los eventos correspondientes al mes actual según el <strong>Calendario Cívico de Honduras 2026</strong>.</p>
+    </div>
+  </div>
+
+  <div class="form-card">
+    <div class="form-section-title">📁 Datos del docente</div>
+
+    <div class="campo">
+      <label>Nombre completo del docente <span class="req">*</span></label>
+      <input type="text" id="nombre" placeholder="Ej: María Elena López Reyes" autocomplete="name">
+    </div>
+
+    <div class="campo">
+      <label>Centro educativo <span class="req">*</span></label>
+      <select id="centro">
+        <option value="">— Seleccione su centro —</option>
+        <option value="Dionisio de Herrera">🌿 Dionisio de Herrera (Rural)</option>
+        <option value="Gabino Vásquez Argueta">🏙️ Gabino Vásquez Argueta (Urbano)</option>
+      </select>
+    </div>
+
+    <div class="form-section-title" style="margin-top:8px;">🗓️ Evento cívico</div>
+
+    <div class="mes-badge" id="mesBadge">
+      <span>📅</span> <span id="mesActual">Cargando mes...</span>
+    </div>
+
+    <div class="campo">
+      <label>Seleccionar evento del mes <span class="req">*</span></label>
+      <select id="evento">
+        <option value="">— Seleccione el evento —</option>
+      </select>
+    </div>
+
+    <div class="campo">
+      <label>Descripción breve de la actividad <span class="req">*</span></label>
+      <textarea id="descripcion" placeholder="Describa cómo se realizó el evento en su centro educativo..."></textarea>
+    </div>
+
+    <div class="form-section-title" style="margin-top:8px;">📷 Evidencia fotográfica</div>
+
+    <div class="campo">
+      <div class="upload-zone" id="uploadZone">
+        <input type="file" id="fotoInput" accept="image/*" capture="environment">
+        <div class="upload-ico">📸</div>
+        <p>Toca aquí para tomar o subir una foto</p>
+        <span>JPG, PNG o HEIC · Máx. 8 MB</span>
+      </div>
+      <div class="preview-img" id="preview">
+        <img id="previewImg" src="" alt="Vista previa">
+      </div>
+    </div>
+
+    <button class="btn-enviar" id="btnEnviar" onclick="enviarFormulario()">
+      Enviar Evidencia
+    </button>
+  </div>
+
+  <div class="footer-link">
+    <a href="distrital.html">🔒 Acceso Distrital →</a>
+  </div>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ══════════════════════════════════════════════
+// CONFIGURACIÓN — Pega aquí tu URL de Apps Script
+// ══════════════════════════════════════════════
+const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxYqCsOoEVkmmSrYn-q2eDKpt7t5CX7YslJg64Tgsl6yLWuOv-1vXR2Oc2T6AxFVjEwDQ/exec";
+
+// ══════════════════════════════════════════════
+// CALENDARIO CÍVICO DE HONDURAS 2026
+// ══════════════════════════════════════════════
+const CALENDARIO = {
+  1: [ // Enero
+    "01 Ene — Año Nuevo",
+    "06 Ene — Día de Reyes Magos",
+    "11 Ene — Día del Maestro Hondureño (Fundación PRICPHMA)",
+    "25 Ene — Día de la Conversión de San Pablo"
+  ],
+  2: [ // Febrero
+    "03 Feb — Día del Escritor Hondureño",
+    "14 Feb — Día del Amor y la Amistad",
+    "21 Feb — Día Internacional de la Lengua Materna",
+    "28 Feb — Aniversario del Departamento de Cortés"
+  ],
+  3: [ // Marzo
+    "08 Mar — Día Internacional de la Mujer",
+    "15 Mar — Fundación de Tegucigalpa (1578)",
+    "21 Mar — Día Mundial de la Poesía / Inicio de la Primavera",
+    "22 Mar — Día Mundial del Agua",
+    "Semana Santa — Celebración de Semana Mayor"
+  ],
+  4: [ // Abril
+    "07 Abr — Día Mundial de la Salud",
+    "12 Abr — Día del Niño Hondureño",
+    "22 Abr — Día de la Tierra",
+    "23 Abr — Día del Idioma Español (Cervantes)",
+    "30 Abr — Día del Maestro (Centroamérica)"
+  ],
+  5: [ // Mayo
+    "01 May — Día Internacional del Trabajo",
+    "05 May — Día de la Madre (segundo domingo)",
+    "15 May — Día del Maestro en Honduras",
+    "18 May — Día Internacional de los Museos",
+    "22 May — Día de la Biodiversidad Biológica",
+    "31 May — Día Mundial sin Tabaco"
+  ],
+  6: [ // Junio
+    "01 Jun — Día Mundial de la Leche",
+    "05 Jun — Día Mundial del Medio Ambiente",
+    "21 Jun — Día del Padre (tercer domingo)",
+    "26 Jun — Día Internacional contra las Drogas"
+  ],
+  7: [ // Julio
+    "03 Jul — Nacimiento de Francisco Morazán (1792)",
+    "05 Jul — Día de las Américas",
+    "14 Jul — Batalla de Trinidad (1827)",
+    "Tercer domingo — Día de los Abuelos"
+  ],
+  8: [ // Agosto
+    "03 Ago — Día del Periodista Hondureño",
+    "12 Ago — Día Internacional de la Juventud",
+    "30 Ago — Día de los Desaparecidos"
+  ],
+  9: [ // Septiembre
+    "10 Sep — Día del Deporte Nacional",
+    "15 Sep — Día de la Independencia de Centroamérica ⭐",
+    "21 Sep — Día Internacional de la Paz",
+    "22 Sep — Inicio del Otoño",
+    "27 Sep — Día del Turismo Mundial"
+  ],
+  10: [ // Octubre
+    "03 Oct — Aniversario de la muerte de Morazán (1842)",
+    "05 Oct — Día Mundial de los Docentes",
+    "12 Oct — Día de la Hispanidad / Encuentro de Culturas",
+    "17 Oct — Día de la Erradicación de la Pobreza",
+    "21 Oct — Nacimiento de Dionisio de Herrera (1781)",
+    "31 Oct — Día del Ahorro"
+  ],
+  11: [ // Noviembre
+    "01 Nov — Día de Todos los Santos",
+    "02 Nov — Día de los Difuntos",
+    "11 Nov — Día del Bombero Hondureño",
+    "20 Nov — Día del Niño (UNICEF)"
+  ],
+  12: [ // Diciembre
+    "01 Dic — Día Mundial del SIDA",
+    "03 Dic — Día Internacional de las Personas con Discapacidad",
+    "10 Dic — Día de los Derechos Humanos",
+    "25 Dic — Navidad — Nacimiento de Jesucristo"
+  ]
+};
+
+// Cargar eventos del mes actual
+const hoy = new Date();
+const mesActual = hoy.getMonth() + 1;
+const nombresMes = ["","Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"];
+
+document.getElementById('mesActual').textContent = `${nombresMes[mesActual]} ${hoy.getFullYear()}`;
+
+const selectEvento = document.getElementById('evento');
+const eventosDelMes = CALENDARIO[mesActual] || [];
+eventosDelMes.forEach(ev => {
+  const opt = document.createElement('option');
+  opt.value = ev;
+  opt.textContent = ev;
+  selectEvento.appendChild(opt);
+});
+
+// Preview de imagen
+document.getElementById('fotoInput').addEventListener('change', function() {
+  const file = this.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    document.getElementById('previewImg').src = e.target.result;
+    document.getElementById('preview').style.display = 'block';
+  };
+  reader.readAsDataURL(file);
+});
+
+// Drag & Drop
+const uploadZone = document.getElementById('uploadZone');
+['dragenter','dragover'].forEach(ev => uploadZone.addEventListener(ev, e => {
+  e.preventDefault(); uploadZone.classList.add('drag-over');
+}));
+['dragleave','drop'].forEach(ev => uploadZone.addEventListener(ev, e => {
+  e.preventDefault(); uploadZone.classList.remove('drag-over');
+}));
+uploadZone.addEventListener('drop', e => {
+  const file = e.dataTransfer.files[0];
+  if (file) {
+    document.getElementById('fotoInput').files = e.dataTransfer.files;
+    const reader = new FileReader();
+    reader.onload = ev => {
+      document.getElementById('previewImg').src = ev.target.result;
+      document.getElementById('preview').style.display = 'block';
+    };
+    reader.readAsDataURL(file);
+  }
+});
+
+// ENVIAR FORMULARIO
+async function enviarFormulario() {
+  const nombre     = document.getElementById('nombre').value.trim();
+  const centro     = document.getElementById('centro').value;
+  const evento     = document.getElementById('evento').value;
+  const desc       = document.getElementById('descripcion').value.trim();
+  const fotoInput  = document.getElementById('fotoInput');
+  const btn        = document.getElementById('btnEnviar');
+
+  if (!nombre || !centro || !evento || !desc) {
+    mostrarToast('⚠️ Por favor completa todos los campos', 'error');
+    return;
+  }
+  if (!fotoInput.files[0]) {
+    mostrarToast('📸 Adjunta una fotografía de evidencia', 'error');
+    return;
+  }
+
+  const foto = fotoInput.files[0];
+  if (foto.size > 8 * 1024 * 1024) {
+    mostrarToast('⚠️ La foto no debe superar 8 MB', 'error');
+    return;
+  }
+
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner"></span>Enviando evidencia...';
+
+  try {
+    // Convertir imagen a base64
+    const base64 = await fileToBase64(foto);
+
+    const payload = {
+      nombre,
+      centro,
+      evento,
+      descripcion: desc,
+      mes: nombresMes[mesActual],
+      anio: hoy.getFullYear(),
+      fecha: hoy.toLocaleDateString('es-HN'),
+      foto: base64,
+      fotoNombre: foto.name,
+      fotoTipo: foto.type
+    };
+
+    const res = await fetch(APPS_SCRIPT_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+
+    const data = await res.json();
+
+    if (data.success) {
+      mostrarToast('✅ Evidencia enviada correctamente', 'exito');
+      document.getElementById('nombre').value = '';
+      document.getElementById('centro').value = '';
+      document.getElementById('evento').value = '';
+      document.getElementById('descripcion').value = '';
+      fotoInput.value = '';
+      document.getElementById('preview').style.display = 'none';
+    } else {
+      throw new Error(data.message || 'Error en el servidor');
+    }
+  } catch (err) {
+    mostrarToast('❌ Error al enviar. Intenta de nuevo.', 'error');
+    console.error(err);
+  }
+
+  btn.disabled = false;
+  btn.innerHTML = 'Enviar Evidencia';
+}
+
+function fileToBase64(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.readAsDataURL(file);
+    reader.onload = () => resolve(reader.result.split(',')[1]);
+    reader.onerror = reject;
+  });
+}
+
+function mostrarToast(msg, tipo = '') {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = `toast ${tipo} show`;
+  setTimeout(() => { t.className = 'toast'; }, 3500);
+}
+</script>
+</body>
+</html>

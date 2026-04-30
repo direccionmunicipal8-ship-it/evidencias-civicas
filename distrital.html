@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Panel Distrital — Evidencias Cívicas</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --azul: #003580;
+    --azul-medio: #0057b8;
+    --celeste: #009bde;
+    --rojo: #c8102e;
+    --oro: #d4a017;
+    --verde: #0a7a3e;
+    --blanco: #f4f1eb;
+    --gris: #e2ddd4;
+    --texto: #1a1a2e;
+    --card-bg: #fff;
+    --sombra: rgba(0,53,128,0.12);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'DM Sans',sans-serif; background:var(--blanco); color:var(--texto); }
+
+  /* HEADER */
+  .header {
+    background: linear-gradient(160deg, var(--azul) 0%, #001f4d 100%);
+    padding: 0;
+    position: sticky; top:0; z-index:100;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+  }
+  .header-inner {
+    max-width: 1100px; margin:0 auto;
+    padding: 20px 24px;
+    display: flex; align-items:center; gap:16px;
+  }
+  .header h1 {
+    font-family:'Playfair Display',serif;
+    font-size: clamp(16px,3vw,22px);
+    color:#fff;
+    flex:1;
+  }
+  .header h1 span { color: var(--celeste); }
+  .header-tag {
+    background: var(--rojo);
+    color:#fff; font-size:11px; font-weight:600;
+    padding:5px 12px; border-radius:20px;
+    letter-spacing:1px; text-transform:uppercase;
+  }
+  .header-nav a {
+    color: rgba(255,255,255,0.7);
+    text-decoration:none; font-size:13px;
+    padding: 6px 14px;
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius:20px;
+    transition:all 0.2s;
+  }
+  .header-nav a:hover { background:rgba(255,255,255,0.1); color:#fff; }
+
+  /* FRANJA */
+  .franja {
+    height:5px;
+    background: linear-gradient(90deg,var(--azul) 0%,var(--celeste) 33%,#fff 33%,#fff 66%,var(--rojo) 66%);
+  }
+
+  /* LOGIN OVERLAY */
+  .login-overlay {
+    position:fixed; inset:0;
+    background: linear-gradient(135deg, var(--azul) 0%, #001f4d 100%);
+    z-index:500;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .login-box {
+    background:#fff;
+    border-radius:20px;
+    padding:44px 40px;
+    max-width:380px; width:90%;
+    box-shadow:0 24px 64px rgba(0,0,0,0.4);
+    text-align:center;
+    animation: popIn 0.5s cubic-bezier(.175,.885,.32,1.275) both;
+  }
+  @keyframes popIn {
+    from{opacity:0;transform:scale(0.85);}
+    to{opacity:1;transform:scale(1);}
+  }
+  .login-box .ico { font-size:52px; margin-bottom:12px; }
+  .login-box h2 {
+    font-family:'Playfair Display',serif;
+    font-size:22px; color:var(--azul);
+    margin-bottom:6px;
+  }
+  .login-box p { font-size:13px; color:#777; margin-bottom:28px; }
+  .login-box input {
+    width:100%; padding:13px 16px;
+    border:2px solid var(--gris);
+    border-radius:10px; font-size:15px;
+    font-family:'DM Sans',sans-serif;
+    outline:none; margin-bottom:12px;
+    transition:border-color 0.2s;
+  }
+  .login-box input:focus { border-color:var(--celeste); }
+  .login-box button {
+    width:100%; padding:14px;
+    background:linear-gradient(135deg,var(--azul),var(--azul-medio));
+    color:#fff; border:none; border-radius:10px;
+    font-size:15px; font-weight:600;
+    cursor:pointer; transition:all 0.3s;
+    font-family:'DM Sans',sans-serif;
+  }
+  .login-box button:hover { transform:translateY(-2px); box-shadow:0 8px 24px rgba(0,53,128,0.3); }
+  .login-error { color:var(--rojo); font-size:13px; margin-top:10px; display:none; }
+
+  /* MAIN CONTENT */
+  .main { max-width:1100px; margin:0 auto; padding:32px 20px 60px; }
+
+  /* KPI STRIP */
+  .kpi-grid {
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:16px; margin-bottom:32px;
+  }
+  .kpi-card {
+    background:var(--card-bg);
+    border-radius:14px;
+    padding:22px 24px;
+    box-shadow:0 4px 20px var(--sombra);
+    border-top:4px solid var(--celeste);
+    display:flex; align-items:center; gap:16px;
+    animation: fadeUp 0.5s ease both;
+  }
+  .kpi-card:nth-child(2){ border-top-color:var(--verde); animation-delay:0.05s; }
+  .kpi-card:nth-child(3){ border-top-color:var(--oro); animation-delay:0.1s; }
+  .kpi-card:nth-child(4){ border-top-color:var(--rojo); animation-delay:0.15s; }
+  @keyframes fadeUp {
+    from{opacity:0;transform:translateY(20px);}
+    to{opacity:1;transform:translateY(0);}
+  }
+  .kpi-ico { font-size:32px; }
+  .kpi-info label { font-size:11px; text-transform:uppercase; letter-spacing:1px; color:#888; font-weight:600; }
+  .kpi-info .kpi-val { font-size:28px; font-weight:700; color:var(--azul); line-height:1.1; }
+  .kpi-info .kpi-sub { font-size:12px; color:#aaa; }
+
+  /* CENTROS GRID */
+  .centros-grid {
+    display:grid; grid-template-columns:1fr 1fr;
+    gap:20px; margin-bottom:28px;
+  }
+  @media(max-width:680px){ .centros-grid{ grid-template-columns:1fr; } }
+
+  .centro-card {
+    background:var(--card-bg);
+    border-radius:16px;
+    box-shadow:0 4px 20px var(--sombra);
+    overflow:hidden;
+    animation: fadeUp 0.6s ease 0.2s both;
+  }
+  .centro-card:last-child{ animation-delay:0.3s; }
+  .centro-header {
+    padding:18px 22px;
+    display:flex; align-items:center; gap:12px;
+  }
+  .centro-header.rural { background:linear-gradient(135deg,#1a6b2a,#2d8a3e); }
+  .centro-header.urbano { background:linear-gradient(135deg,var(--azul),var(--azul-medio)); }
+  .centro-header .cico { font-size:28px; }
+  .centro-header h3 { color:#fff; font-family:'Playfair Display',serif; font-size:15px; line-height:1.3; }
+  .centro-header span { color:rgba(255,255,255,0.75); font-size:11px; display:block; margin-top:2px; }
+  .centro-body { padding:20px 22px; }
+  .centro-stat {
+    display:flex; justify-content:space-between; align-items:center;
+    padding:9px 0;
+    border-bottom:1px solid var(--gris);
+    font-size:13.5px;
+  }
+  .centro-stat:last-child{ border-bottom:none; }
+  .centro-stat .val {
+    font-weight:700; font-size:15px; color:var(--azul);
+    background:var(--blanco);
+    padding:3px 10px; border-radius:20px;
+  }
+
+  /* TABLA DE REGISTROS */
+  .section-hdr {
+    display:flex; align-items:center; gap:12px;
+    margin-bottom:16px;
+  }
+  .section-hdr h2 {
+    font-family:'Playfair Display',serif; font-size:20px; color:var(--azul);
+    flex:1;
+  }
+  .section-hdr .btn-exportar {
+    background:var(--verde); color:#fff;
+    border:none; padding:9px 18px;
+    border-radius:20px; font-size:13px; font-weight:600;
+    cursor:pointer; transition:all 0.2s;
+    font-family:'DM Sans',sans-serif;
+  }
+  .section-hdr .btn-exportar:hover { opacity:0.85; transform:translateY(-1px); }
+
+  .filtros {
+    display:flex; gap:12px; flex-wrap:wrap;
+    margin-bottom:16px;
+  }
+  .filtros select, .filtros input {
+    padding:9px 14px;
+    border:1.5px solid var(--gris);
+    border-radius:8px;
+    font-family:'DM Sans',sans-serif;
+    font-size:13px; outline:none;
+    background:var(--card-bg);
+    transition:border-color 0.2s;
+    appearance:none;
+  }
+  .filtros select:focus, .filtros input:focus { border-color:var(--celeste); }
+
+  .tabla-wrap {
+    background:var(--card-bg);
+    border-radius:16px;
+    box-shadow:0 4px 20px var(--sombra);
+    overflow:hidden;
+    animation: fadeUp 0.6s ease 0.4s both;
+  }
+  table {
+    width:100%; border-collapse:collapse;
+  }
+  thead tr {
+    background:linear-gradient(135deg,var(--azul),var(--azul-medio));
+    color:#fff;
+  }
+  th {
+    padding:14px 16px; font-size:12px;
+    font-weight:600; text-align:left;
+    letter-spacing:0.5px; text-transform:uppercase;
+  }
+  tbody tr {
+    border-bottom:1px solid var(--gris);
+    transition:background 0.15s;
+  }
+  tbody tr:hover { background:#f0f6ff; }
+  tbody tr:last-child{ border-bottom:none; }
+  td {
+    padding:13px 16px; font-size:13.5px;
+    vertical-align:middle;
+  }
+  td .chip {
+    display:inline-block;
+    padding:3px 10px;
+    border-radius:20px;
+    font-size:11px; font-weight:600;
+  }
+  td .chip.rural { background:#e6f4ea; color:#1a6b2a; }
+  td .chip.urbano { background:#e8f0fe; color:var(--azul); }
+
+  .btn-foto {
+    background:none; border:1.5px solid var(--celeste);
+    color:var(--celeste); font-size:12px; padding:5px 12px;
+    border-radius:20px; cursor:pointer; font-weight:600;
+    transition:all 0.2s; font-family:'DM Sans',sans-serif;
+  }
+  .btn-foto:hover { background:var(--celeste); color:#fff; }
+
+  /* MODAL FOTO */
+  .modal {
+    display:none; position:fixed; inset:0;
+    background:rgba(0,0,0,0.75); z-index:800;
+    align-items:center; justify-content:center;
+  }
+  .modal.open { display:flex; }
+  .modal-content {
+    background:#fff; border-radius:16px;
+    max-width:90vw; max-height:90vh;
+    overflow:hidden;
+    box-shadow:0 24px 64px rgba(0,0,0,0.5);
+    animation:popIn 0.3s ease both;
+  }
+  .modal-header {
+    padding:16px 20px;
+    background:var(--azul); color:#fff;
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .modal-header h4 { font-size:15px; }
+  .modal-close {
+    background:none; border:none; color:#fff;
+    font-size:22px; cursor:pointer; line-height:1;
+  }
+  .modal-body img {
+    max-width:100%; max-height:70vh;
+    display:block;
+  }
+  .modal-footer {
+    padding:12px 20px;
+    background:#f8f8f8;
+    font-size:13px; color:#666;
+  }
+
+  /* CARGANDO */
+  .loader {
+    text-align:center; padding:48px;
+    color:#aaa; font-size:14px;
+  }
+  .loader .spin {
+    display:inline-block; width:32px; height:32px;
+    border:3px solid var(--gris);
+    border-top-color:var(--celeste);
+    border-radius:50%;
+    animation:spin 0.8s linear infinite;
+    margin-bottom:12px; display:block; margin:0 auto 12px;
+  }
+  @keyframes spin{ to{transform:rotate(360deg)} }
+
+  .empty { text-align:center; padding:40px; color:#bbb; font-size:14px; }
+
+  @media(max-width:700px){
+    th:nth-child(4),td:nth-child(4),
+    th:nth-child(5),td:nth-child(5){ display:none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div class="login-overlay" id="loginOverlay">
+  <div class="login-box">
+    <div class="ico">🏛️</div>
+    <h2>Acceso Distrital</h2>
+    <p>Ingresa tu contraseña para ver el panel de evidencias cívicas</p>
+    <input type="text" id="loginUser" placeholder="Usuario distrital" autocomplete="username">
+    <input type="password" id="loginPass" placeholder="Contraseña" autocomplete="current-password" onkeydown="if(event.key==='Enter')login()">
+    <button onclick="login()">Entrar al Panel</button>
+    <div class="login-error" id="loginError">⚠️ Credenciales incorrectas</div>
+  </div>
+</div>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-inner">
+    <span style="font-size:26px">🇭🇳</span>
+    <h1>Panel <span>Distrital</span> — Evidencias Cívicas 2026</h1>
+    <div class="header-tag">🔒 Distrital</div>
+    <div class="header-nav"><a href="index.html">← Docentes</a></div>
+  </div>
+</div>
+<div class="franja"></div>
+
+<!-- MAIN -->
+<div class="main" id="mainContent" style="display:none">
+
+  <!-- KPIs -->
+  <div class="kpi-grid" id="kpiGrid">
+    <div class="kpi-card"><div class="kpi-ico">📊</div><div class="kpi-info"><label>Total Evidencias</label><div class="kpi-val" id="kpiTotal">—</div><div class="kpi-sub">Ambos centros</div></div></div>
+    <div class="kpi-card"><div class="kpi-ico">🌿</div><div class="kpi-info"><label>Dionisio de Herrera</label><div class="kpi-val" id="kpiRural">—</div><div class="kpi-sub">Rural</div></div></div>
+    <div class="kpi-card"><div class="kpi-ico">🏙️</div><div class="kpi-info"><label>Gabino Vásquez</label><div class="kpi-val" id="kpiUrbano">—</div><div class="kpi-sub">Urbano</div></div></div>
+    <div class="kpi-card"><div class="kpi-ico">📅</div><div class="kpi-info"><label>Mes Actual</label><div class="kpi-val" id="kpiMes">—</div><div class="kpi-sub" id="kpiMesLabel">Evidencias</div></div></div>
+  </div>
+
+  <!-- CENTROS -->
+  <div class="centros-grid">
+    <div class="centro-card">
+      <div class="centro-header rural">
+        <div class="cico">🌿</div>
+        <div>
+          <h3>Dionisio de Herrera</h3>
+          <span>Zona Rural</span>
+        </div>
+      </div>
+      <div class="centro-body" id="statsRural">
+        <div class="centro-stat"><span>Total envíos</span><span class="val" id="r-total">—</span></div>
+        <div class="centro-stat"><span>Este mes</span><span class="val" id="r-mes">—</span></div>
+        <div class="centro-stat"><span>Eventos cubiertos</span><span class="val" id="r-eventos">—</span></div>
+        <div class="centro-stat"><span>Docentes activos</span><span class="val" id="r-docentes">—</span></div>
+      </div>
+    </div>
+    <div class="centro-card">
+      <div class="centro-header urbano">
+        <div class="cico">🏙️</div>
+        <div>
+          <h3>Gabino Vásquez Argueta</h3>
+          <span>Zona Urbana</span>
+        </div>
+      </div>
+      <div class="centro-body" id="statsUrbano">
+        <div class="centro-stat"><span>Total envíos</span><span class="val" id="u-total">—</span></div>
+        <div class="centro-stat"><span>Este mes</span><span class="val" id="u-mes">—</span></div>
+        <div class="centro-stat"><span>Eventos cubiertos</span><span class="val" id="u-eventos">—</span></div>
+        <div class="centro-stat"><span>Docentes activos</span><span class="val" id="u-docentes">—</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TABLA -->
+  <div class="section-hdr">
+    <h2>📋 Registro de Evidencias</h2>
+    <button class="btn-exportar" onclick="exportarCSV()">⬇️ Exportar CSV</button>
+  </div>
+
+  <div class="filtros">
+    <select id="filtroCentro" onchange="filtrar()">
+      <option value="">Todos los centros</option>
+      <option value="Dionisio de Herrera">🌿 Dionisio de Herrera</option>
+      <option value="Gabino Vásquez Argueta">🏙️ Gabino Vásquez Argueta</option>
+    </select>
+    <select id="filtroMes" onchange="filtrar()">
+      <option value="">Todos los meses</option>
+      <option>Enero</option><option>Febrero</option><option>Marzo</option>
+      <option>Abril</option><option>Mayo</option><option>Junio</option>
+      <option>Julio</option><option>Agosto</option><option>Septiembre</option>
+      <option>Octubre</option><option>Noviembre</option><option>Diciembre</option>
+    </select>
+    <input type="text" id="filtroBuscar" placeholder="🔍 Buscar docente o evento..." oninput="filtrar()">
+  </div>
+
+  <div class="tabla-wrap">
+    <div class="loader" id="tableLoader">
+      <div class="spin"></div>
+      Cargando evidencias desde Google Sheets...
+    </div>
+    <table id="tablaRegistros" style="display:none">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Docente</th>
+          <th>Centro</th>
+          <th>Evento</th>
+          <th>Mes</th>
+          <th>Fecha</th>
+          <th>Foto</th>
+        </tr>
+      </thead>
+      <tbody id="tablaBody"></tbody>
+    </table>
+    <div class="empty" id="tablaEmpty" style="display:none">No se encontraron registros con ese filtro.</div>
+  </div>
+</div>
+
+<!-- MODAL FOTO -->
+<div class="modal" id="fotoModal" onclick="cerrarModal()">
+  <div class="modal-content" onclick="e=>e.stopPropagation()">
+    <div class="modal-header">
+      <h4 id="modalTitle">Evidencia fotográfica</h4>
+      <button class="modal-close" onclick="cerrarModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <img id="modalImg" src="" alt="Evidencia">
+    </div>
+    <div class="modal-footer" id="modalInfo"></div>
+  </div>
+</div>
+
+<script>
+// ══════════════════════════════════════════════
+// CONFIGURACIÓN
+// ══════════════════════════════════════════════
+const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxYqCsOoEVkmmSrYn-q2eDKpt7t5CX7YslJg64Tgsl6yLWuOv-1vXR2Oc2T6AxFVjEwDQ/exec";
+
+// Credenciales distrital (cámbialas)
+const CREDENCIALES = {
+  "distrital": "honduras2026",
+  "supervisor": "educacion2026"
+};
+
+let todosLosRegistros = [];
+let autenticado = false;
+
+// LOGIN
+function login() {
+  const user = document.getElementById('loginUser').value.trim();
+  const pass = document.getElementById('loginPass').value;
+  if (CREDENCIALES[user] && CREDENCIALES[user] === pass) {
+    document.getElementById('loginOverlay').style.display = 'none';
+    document.getElementById('mainContent').style.display = 'block';
+    autenticado = true;
+    cargarDatos();
+  } else {
+    document.getElementById('loginError').style.display = 'block';
+    setTimeout(() => document.getElementById('loginError').style.display = 'none', 3000);
+  }
+}
+
+// CARGAR DATOS DESDE APPS SCRIPT
+async function cargarDatos() {
+  try {
+    const res = await fetch(`${APPS_SCRIPT_URL}?action=getData`);
+    const data = await res.json();
+    todosLosRegistros = data.registros || [];
+    actualizarKPIs();
+    actualizarCentros();
+    renderTabla(todosLosRegistros);
+  } catch(e) {
+    console.error('Error cargando datos:', e);
+    renderTabla([]);
+  }
+}
+
+const MESES = ["","Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"];
+const mesActual = MESES[new Date().getMonth() + 1];
+
+function actualizarKPIs() {
+  const total = todosLosRegistros.length;
+  const rurales = todosLosRegistros.filter(r => r.centro === 'Dionisio de Herrera');
+  const urbanos = todosLosRegistros.filter(r => r.centro === 'Gabino Vásquez Argueta');
+  const delMes  = todosLosRegistros.filter(r => r.mes === mesActual);
+
+  document.getElementById('kpiTotal').textContent  = total;
+  document.getElementById('kpiRural').textContent  = rurales.length;
+  document.getElementById('kpiUrbano').textContent = urbanos.length;
+  document.getElementById('kpiMes').textContent    = delMes.length;
+  document.getElementById('kpiMesLabel').textContent = mesActual;
+}
+
+function actualizarCentros() {
+  const rurales = todosLosRegistros.filter(r => r.centro === 'Dionisio de Herrera');
+  const urbanos = todosLosRegistros.filter(r => r.centro === 'Gabino Vásquez Argueta');
+  const rMes = rurales.filter(r => r.mes === mesActual);
+  const uMes = urbanos.filter(r => r.mes === mesActual);
+
+  document.getElementById('r-total').textContent    = rurales.length;
+  document.getElementById('r-mes').textContent      = rMes.length;
+  document.getElementById('r-eventos').textContent  = new Set(rurales.map(r => r.evento)).size;
+  document.getElementById('r-docentes').textContent = new Set(rurales.map(r => r.nombre)).size;
+
+  document.getElementById('u-total').textContent    = urbanos.length;
+  document.getElementById('u-mes').textContent      = uMes.length;
+  document.getElementById('u-eventos').textContent  = new Set(urbanos.map(r => r.evento)).size;
+  document.getElementById('u-docentes').textContent = new Set(urbanos.map(r => r.nombre)).size;
+}
+
+function renderTabla(registros) {
+  document.getElementById('tableLoader').style.display = 'none';
+  const tbody = document.getElementById('tablaBody');
+  tbody.innerHTML = '';
+
+  if (!registros.length) {
+    document.getElementById('tablaRegistros').style.display = 'none';
+    document.getElementById('tablaEmpty').style.display = 'block';
+    return;
+  }
+
+  document.getElementById('tablaRegistros').style.display = 'table';
+  document.getElementById('tablaEmpty').style.display = 'none';
+
+  registros.forEach((r, i) => {
+    const esRural = r.centro === 'Dionisio de Herrera';
+    const chipClass = esRural ? 'rural' : 'urbano';
+    const chipLabel = esRural ? '🌿 Rural' : '🏙️ Urbano';
+
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td style="color:#aaa;font-size:12px">${i+1}</td>
+      <td><strong>${r.nombre || '—'}</strong></td>
+      <td>
+        <span class="chip ${chipClass}">${chipLabel}</span>
+        <div style="font-size:12px;color:#666;margin-top:3px">${r.centro}</div>
+      </td>
+      <td style="max-width:200px;font-size:13px">${r.evento || '—'}</td>
+      <td><span style="font-size:12px;color:#888">${r.mes || '—'}</span></td>
+      <td style="font-size:12px;color:#888">${r.fecha || '—'}</td>
+      <td>${r.fotoUrl
+        ? `<button class="btn-foto" onclick="verFoto('${r.fotoUrl}','${(r.evento||'').replace(/'/g,"\\'")}','${r.nombre}','${r.fecha}')">Ver foto</button>`
+        : '<span style="color:#ccc;font-size:12px">Sin foto</span>'
+      }</td>
+    `;
+    tbody.appendChild(tr);
+  });
+}
+
+function filtrar() {
+  const centro  = document.getElementById('filtroCentro').value;
+  const mes     = document.getElementById('filtroMes').value;
+  const buscar  = document.getElementById('filtroBuscar').value.toLowerCase();
+
+  const filtrados = todosLosRegistros.filter(r => {
+    const matchCentro  = !centro  || r.centro === centro;
+    const matchMes     = !mes     || r.mes === mes;
+    const matchBuscar  = !buscar  || (r.nombre||'').toLowerCase().includes(buscar) || (r.evento||'').toLowerCase().includes(buscar);
+    return matchCentro && matchMes && matchBuscar;
+  });
+  renderTabla(filtrados);
+}
+
+function verFoto(url, evento, docente, fecha) {
+  document.getElementById('modalImg').src = url;
+  document.getElementById('modalTitle').textContent = evento;
+  document.getElementById('modalInfo').textContent = `👤 ${docente}  •  📅 ${fecha}`;
+  document.getElementById('fotoModal').classList.add('open');
+}
+function cerrarModal() {
+  document.getElementById('fotoModal').classList.remove('open');
+}
+
+function exportarCSV() {
+  if (!todosLosRegistros.length) return;
+  const headers = ['#','Nombre','Centro','Evento','Mes','Fecha','FotoURL'];
+  const rows = todosLosRegistros.map((r,i) =>
+    [i+1, r.nombre, r.centro, r.evento, r.mes, r.fecha, r.fotoUrl||''].map(v => `"${v}"`).join(',')
+  );
+  const csv = [headers.join(','), ...rows].join('\n');
+  const a = document.createElement('a');
+  a.href = 'data:text/csv;charset=utf-8,' + encodeURIComponent('\uFEFF' + csv);
+  a.download = `evidencias_civicas_${new Date().toISOString().slice(0,10)}.csv`;
+  a.click();
+}
+</script>
+</body>
+</html>
